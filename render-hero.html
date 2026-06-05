@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Hero Render — The Kennebec</title>
+  <style>html, body { margin: 0; height: 100%; overflow: hidden; }</style>
+</head>
+<body>
+  <!-- Utility page: renders one exterior hero frame of the model.
+       ?look=gable (default) | mono   — screenshot this page to regenerate assets/hero-*.png -->
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+  <script type="module">
+    import * as THREE from 'three';
+    import { buildHome, addLights } from './js/home.js';
+
+    const look = new URLSearchParams(location.search).get('look') === 'mono' ? 'mono' : 'gable';
+
+    const scene = new THREE.Scene();
+    // simple vertical sky gradient
+    const skyCanvas = document.createElement('canvas');
+    skyCanvas.width = 2; skyCanvas.height = 512;
+    const g = skyCanvas.getContext('2d');
+    const grad = g.createLinearGradient(0, 0, 0, 512);
+    grad.addColorStop(0, '#aecbe0');
+    grad.addColorStop(0.62, '#e8e3d4');
+    grad.addColorStop(1, '#f2e8d2');
+    g.fillStyle = grad; g.fillRect(0, 0, 2, 512);
+    scene.background = new THREE.CanvasTexture(skyCanvas);
+
+    const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, 0.1, 600);
+    camera.position.set(-24, 9.5, 60);
+    camera.lookAt(12, 5.5, 13.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+    renderer.setPixelRatio(1);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    document.body.appendChild(renderer.domElement);
+    renderer.domElement.style.cssText = 'width:100vw;height:100vh;display:block;';
+
+    const home = buildHome();
+    home.roofGable.visible = look === 'gable';
+    home.roofMono.visible = look === 'mono';
+    scene.add(home.group);
+    addLights(scene);
+
+    function render() {
+      const w = document.documentElement.clientWidth, h = document.documentElement.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      camera.lookAt(12, 5.5, 13.5);
+      renderer.render(scene, camera);
+    }
+    addEventListener('resize', render);
+    render();
+    window.__heroReady = true;
+  </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mail Order Homes — The Kennebec</title>
+  <meta name="description" content="The Kennebec: a 2 bed / 1 bath, 768 sq ft home you can order. Explore the floor plan, 3D walkthrough, and dollhouse view.">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='80' font-size='80'>🏠</text></svg>">
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="index.html">Mail Order Homes</a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="floorplan.html">Floor Plan</a>
+      <a href="walkthrough.html">Walkthrough</a>
+      <a href="dollhouse.html">Dollhouse</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img id="heroImg" src="assets/hero-gable.png" alt="The Kennebec — exterior rendering">
+    <div class="look-switch">
+      <button id="lookGable" class="active">Gable</button>
+      <button id="lookMono">Monoslope</button>
+    </div>
+    <div class="overlay">
+      <h1>THE KENNEBEC</h1>
+      <p class="sub">A home you can order. Built here. Shipped to you.</p>
+    </div>
+  </section>
+
+  <section class="specs">
+    <div><b>2</b><span>Bedrooms</span></div>
+    <div><b>1</b><span>Bathroom</span></div>
+    <div><b>768</b><span>Square Feet</span></div>
+    <div><b>24'×32'</b><span>Footprint</span></div>
+    <div><b>2</b><span>Looks</span></div>
+  </section>
+
+  <div class="wrap">
+    <div class="section-title">
+      <h2>Explore the home</h2>
+      <p>Every Kennebec starts from the same engineered plan. Walk it, spin it, and study it — then pick the look that fits your land.</p>
+    </div>
+
+    <div class="cards">
+      <a class="card" href="floorplan.html">
+        <div class="kicker">01 — Plan</div>
+        <h3>Floor Plan</h3>
+        <p>The full 24'×32' layout in clean black &amp; white vector — open living up front, two bedrooms and bath in back. Download the SVG.</p>
+        <span class="go">View Plan</span>
+      </a>
+      <a class="card" href="walkthrough.html">
+        <div class="kicker">02 — Walk</div>
+        <h3>Immersive Walkthrough</h3>
+        <p>Step inside and move room to room in first person — WASD + mouse, furnished or unfurnished. See the space at eye level.</p>
+        <span class="go">Start Walking</span>
+      </a>
+      <a class="card" href="dollhouse.html">
+        <div class="kicker">03 — Orbit</div>
+        <h3>Dollhouse View</h3>
+        <p>Orbit the whole design in 3D. Lift the roof off and look straight down into every room. Swap between the Gable and Monoslope looks.</p>
+        <span class="go">Open Dollhouse</span>
+      </a>
+    </div>
+  </div>
+
+  <footer class="site">
+    <span>© 2026 Mail Order Homes</span>
+    <span>The Kennebec — concept previews, not for construction</span>
+  </footer>
+
+  <script>
+    const img = document.getElementById('heroImg');
+    const bG = document.getElementById('lookGable');
+    const bM = document.getElementById('lookMono');
+    function setLook(look) {
+      img.src = 'assets/hero-' + look + '.png';
+      bG.classList.toggle('active', look === 'gable');
+      bM.classList.toggle('active', look === 'monoslope');
+    }
+    bG.onclick = () => setLook('gable');
+    bM.onclick = () => setLook('monoslope');
+  </script>
+</body>
+</html>
